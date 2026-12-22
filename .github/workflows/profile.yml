@@ -1,0 +1,50 @@
+name: profile
+
+# Regrows the commit tree and refreshes every card and live README block daily.
+#
+# What the token can see decides what stays live:
+#   - built-in Actions token: contribution calendar only (enable "Private
+#     contributions" in profile settings so private days are counted).
+#   - PROFILE_TOKEN secret (classic PAT, scopes repo + read:user, SSO-authorized
+#     for your org): also private PR stats, reviews and languages.
+# build.py never lets a weaker token erase data: it keeps the larger daily
+# counts and the cached PR/language data, and emits a warning instead.
+# Alternative without storing a PAT: run `python scripts/build.py` locally
+# (it uses your logged-in gh CLI) and push the result.
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/**
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build cards
+        run: python scripts/build.py
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets data README.md
+          git diff --cached --quiet || git commit -m "chore: regrow commit tree"
+          git push
