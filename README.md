@@ -24,7 +24,7 @@ I build **AI that helps validate hardware**. At Intel I work in ChromeOS platfor
 
 - 🔭 **Now:** Graduate Intern at **Intel**, Bengaluru · **day 219** (7 months in). I build agentic AI tooling and automated validation for ChromeOS firmware.
 - 🎓 **Studying:** M.Tech in **Artificial Intelligence** at **IIT Patna** · semester 3 of 4.
-- 🔥 **Last 30 days:** 53 contributions · 15 PRs merged · current streak 1 day.
+- 🔥 **Last 30 days:** 55 contributions · 15 PRs merged · current streak 2 days.
 - 📊 **Before:** 3.5+ years as a **Data Scientist** in BFSI at PwC Acceleration Centers and Trellance, building fraud/AML, attrition and pre-delinquency models.
 - 📝 **Research:** 5+ papers (IEEE, CRC Press, AIP) and 3+ patents in AI and robotics.
 - 💬 **Ask me about:** AI agents and MCP, multimodal deep learning, firmware test automation, ML for banking.
@@ -93,7 +93,7 @@ Foliage follows the seasons, and the pulsing bud marks the month that is still g
 
 <p align="center">
 <!-- TREE:SUMMARY:START -->
-<strong>161 contributions</strong> · 8 months · 49 active days · longest streak 3 days<br><sub>regrown daily by GitHub Actions from my contribution calendar</sub>
+<strong>163 contributions</strong> · 8 months · 50 active days · longest streak 3 days<br><sub>regrown daily by GitHub Actions from my contribution calendar</sub>
 <!-- TREE:SUMMARY:END -->
 </p>
 
